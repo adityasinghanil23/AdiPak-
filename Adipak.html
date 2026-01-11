@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AdiPak News</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Basic styles and focus indicator -->
+  <style>
+    :root { --bg:#ffffff; --fg:#111111; --accent:#c62828; --link:#1a73e8; }
+    body { background:var(--bg); color:var(--fg); font-family:system-ui, sans-serif; line-height:1.6; }
+    a { color:var(--link); }
+    .sr-only { position:absolute; left:-9999px; }
+    .skip-link { position:absolute; top:-40px; left:8px; background:#000; color:#fff; padding:8px; }
+    .skip-link:focus { top:8px; }
+    :focus-visible { outline:3px solid #ffab00; outline-offset:2px; }
+    .high-contrast { --bg:#000000; --fg:#ffffff; --link:#00ffff; --accent:#ffff00; }
+    .dark { --bg:#121212; --fg:#e0e0e0; --link:#8ab4f8; --accent:#ff5252; }
+    /* Simple layout */
+    header, main, footer { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+    nav ul { display:flex; flex-wrap:wrap; gap:.75rem; list-style:none; padding:0; }
+    .card { border:1px solid #ddd; border-radius:8px; padding:1rem; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:1rem; }
+    button { cursor:pointer; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header aria-label="Site header">
+    <div style="display:flex; align-items:center; gap:1rem; justify-content:space-between;">
+      <div role="banner" aria-label="AdiPak News">
+        <a href="/" aria-label="AdiPak News home"><strong>AdiPak News</strong></a>
+      </div>
+      <div aria-label="Display controls" role="group">
+        <button id="lang-en" aria-pressed="true" aria-label="Switch language to English">EN</button>
+        <button id="lang-hi" aria-label="Switch language to Hindi">HI</button>
+        <button id="lang-ur" aria-label="Switch language to Urdu">UR</button>
+        <button id="toggle-dark" aria-label="Toggle dark mode">Dark</button>
+        <button id="toggle-contrast" aria-label="Toggle high contrast mode">High contrast</button>
+      </div>
+    </div>
+
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#home" aria-current="page">Home</a></li>
+        <li><a href="#world">World</a></li>
+        <li><a href="#politics">Politics</a></li>
+        <li><a href="#business">Business</a></li>
+        <li><a href="#tech">Tech</a></li>
+        <li><a href="#sports">Sports</a></li>
+        <li><a href="#entertainment">Entertainment</a></li>
+        <li><a href="#lifestyle">Lifestyle</a></li>
+        <li><a href="#opinion">Opinion</a></li>
+        <li><a href="#local">Local</a></li>
+        <li><a href="#trending">Trending</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="breaking-title">
+      <h1 id="breaking-title">Breaking: Major event impacts region</h1>
+      <p>Subheadline with brief context and timestamp.</p>
+      <img src="hero.jpg" alt="Crowds gathered in Borivali station during the event">
+      <button class="listen" aria-label="Listen to breaking news headline" data-tts="#breaking-title">🔊 Listen</button>
+    </section>
+
+    <section aria-labelledby="categories-title">
+      <h2 id="categories-title">Top stories by category</h2>
+      <div class="grid">
+        <article class="card" aria-labelledby="pol-title">
+          <h3 id="pol-title">Politics: Election updates</h3>
+          <ul aria-label="Quick summary">
+            <li>What happened: Preliminary results released.</li>
+            <li>Why it matters: Policy shifts likely.</li>
+            <li>What’s next: Final count expected tomorrow.</li>
+          </ul>
+          <div role="group" aria-label="Actions">
+            <a href="/politics/election" aria-label="Read politics story">Read</a>
+            <button class="listen" aria-label="Listen to politics summary" data-tts="#pol-title">🔊 Listen</button>
+          </div>
+          <div role="group" aria-label="Reactions">
+            <button aria-label="React happy">😊</button>
+            <button aria-label="React angry">😡</button>
+            <button aria-label="React sad">😢</button>
+            <button aria-label="React thinking">🤔</button>
+          </div>
+        </article>
+
+        <!-- Repeat cards for Business, Tech, Sports, etc. -->
+      </div>
+    </section>
+
+    <section aria-labelledby="interactive-title">
+      <h2 id="interactive-title">Explore by map or timeline</h2>
+      <div role="tablist" aria-label="Explorer mode">
+        <button role="tab" aria-selected="true" aria-controls="map-panel" id="tab-map">Map</button>
+        <button role="tab" aria-controls="time-panel" id="tab-time">Timeline</button>
+      </div>
+      <div id="map-panel" role="tabpanel" aria-labelledby="tab-map">
+        <ul aria-label="Locations">
+          <li><button aria-label="Mumbai: 3 headlines available">Mumbai</button></li>
+          <li><button aria-label="Delhi: 2 headlines available">Delhi</button></li>
+          <li><button aria-label="Karachi: 2 headlines available">Karachi</button></li>
+        </ul>
+      </div>
+      <div id="time-panel" role="tabpanel" aria-labelledby="tab-time" hidden>
+        <ul aria-label="Event timeline">
+          <li><button aria-label="Day 1: Announcement">Day 1</button></li>
+          <li><button aria-label="Day 2: Response">Day 2</button></li>
+          <li><button aria-label="Day 3: Outcome">Day 3</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Daily quiz</h2>
+      <form aria-describedby="quiz-help">
+        <p id="quiz-help">Use Tab to move through options, Enter to select.</p>
+        <fieldset>
+          <legend>Which city hosted the summit?</legend>
+          <label><input type="radio" name="q1"> Mumbai</label>
+          <label><input type="radio" name="q1"> Delhi</label>
+          <label><input type="radio" name="q1"> Pune</label>
+        </fieldset>
+        <button type="submit" aria-label="Submit quiz answer">Submit</button>
+      </form>
+    </section>
+  </main>
+
+  <footer aria-label="Site footer">
+    <nav aria-label="Footer">
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/accessibility">Accessibility help</a>
+    </nav>
+    <form aria-label="Newsletter signup">
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com" aria-required="true">
+      <button type="submit" aria-label="Subscribe to newsletter">Subscribe</button>
+    </form>
+    <div aria-label="Social">
+      <a href="#" aria-label="Facebook">FB</a>
+      <a href="#" aria-label="Twitter">X</a>
+      <a href="#" aria-label="Instagram">IG</a>
+      <a href="#" aria-label="YouTube">YT</a>
+    </div>
+  </footer>
+
+  <script>
+    // Dark / high-contrast toggles
+    const body = document.body;
+    document.getElementById('toggle-dark').addEventListener('click', () => {
+      body.classList.toggle('dark');
+    });
+    document.getElementById('toggle-contrast').addEventListener('click', () => {
+      body.classList.toggle('high-contrast');
+    });
+
+    // Language toggle (demo: swaps <html lang> and could swap text via data attributes)
+    const setLang = (lang) => {
+      document.documentElement.setAttribute('lang', lang);
+      document.querySelectorAll('[id^="lang-"]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      document.getElementById(`lang-${lang}`).setAttribute('aria-pressed', 'true');
+      // In a real site, swap text nodes using a translation map.
+    };
+    document.getElementById('lang-en').onclick = () => setLang('en');
+    document.getElementById('lang-hi').onclick = () => setLang('hi');
+    document.getElementById('lang-ur').onclick = () => setLang('ur');
+
+    // Basic TTS (browser SpeechSynthesis API)
+    function speakText(selector) {
+      const el = document.querySelector(selector);
+      if (!el) return;
+      const utter = new SpeechSynthesisUtterance(el.textContent.trim());
+      // Choose voice based on current lang
+      const lang = document.documentElement.getAttribute('lang') || 'en';
+      utter.lang = lang === 'hi' ? 'hi-IN' : lang === 'ur' ? 'ur-PK' : 'en-US';
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utter);
+    }
+    document.querySelectorAll('.listen').forEach(btn => {
+      btn.addEventListener('click', () => speakText(btn.dataset.tts));
+    });
+
+    // Tabs for map/timeline
+    const tabMap = document.getElementById('tab-map');
+    const tabTime = document.getElementById('tab-time');
+    const mapPanel = document.getElementById('map-panel');
+    const timePanel = document.getElementById('time-panel');
+    tabMap.addEventListener('click', () => {
+      tabMap.setAttribute('aria-selected','true'); tabTime.setAttribute('aria-selected','false');
+      mapPanel.hidden = false; timePanel.hidden = true;
+    });
+    tabTime.addEventListener('click', () => {
+      tabTime.setAttribute('aria-selected','true'); tabMap.setAttribute('aria-selected','false');
+      timePanel.hidden = false; mapPanel.hidden = true;
+    });
+
+    // Accessible quiz feedback (demo)
+    document.querySelector('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thanks! Your answer was submitted.');
+    });
+  </script>
+</body>
+</html>
